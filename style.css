@@ -1,0 +1,433 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f3f6f3;
+    color: #26352b;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #245c38;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 40px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #d5e6d8;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #555;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-btn:hover {
+    background: #edf5ee;
+}
+
+.nav-btn.active {
+    background: #245c38;
+    color: white;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-heading {
+    margin-bottom: 20px;
+}
+
+.page-heading h2 {
+    color: #245c38;
+    margin-bottom: 7px;
+    font-size: 25px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* CARD */
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #00000008;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #245c38;
+    margin-bottom: 18px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e8e8e8;
+    margin: 22px 0;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8ded9;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+input:focus {
+    border-color: #39834e;
+    box-shadow: 0 0 0 2px #39834e18;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+/* KILO ENTRIES */
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.small-text {
+    font-size: 12px;
+    color: #888;
+}
+
+.kilo-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.kilo-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.remove-btn {
+    width: 45px;
+    background: #ffe8e8;
+    color: #c62828;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-btn {
+    padding: 12px 16px;
+    background: #e7f3e9;
+    color: #245c38;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #d5ead9;
+}
+
+/* CALCULATION */
+
+.calculation-box {
+    background: #edf6ee;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.calculation-box h3 {
+    margin-bottom: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.summary-row strong {
+    text-align: right;
+}
+
+.total-row {
+    border-top: 1px solid #cbdccb;
+    padding-top: 18px;
+    margin-top: 18px;
+    color: #245c38;
+    font-size: 19px;
+}
+
+.total-row strong {
+    font-size: 25px;
+}
+
+.formula {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* SAVE BUTTON */
+
+.save-btn {
+    width: 100%;
+    padding: 16px;
+    background: #245c38;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-btn:hover {
+    background: #19452a;
+}
+
+/* HISTORY SUMMARY */
+
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card span {
+    color: #777;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #245c38;
+    margin-top: 12px;
+    font-size: 23px;
+}
+
+/* HISTORY TABLE */
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.history-heading h3 {
+    margin-bottom: 5px;
+}
+
+.history-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+.history-heading input {
+    max-width: 250px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #edf6ee;
+    color: #245c38;
+    text-align: left;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+td {
+    color: #555;
+}
+
+.delete-btn {
+    background: #ffe8e8;
+    color: #c62828;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 25px;
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .container {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .nav-btn {
+        font-size: 13px;
+        padding: 13px 5px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .history-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 20px;
+    }
+
+    .history-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .history-heading input {
+        max-width: 100%;
+    }
+
+    .summary-row {
+        font-size: 14px;
+    }
+
+    .total-row strong {
+        font-size: 21px;
+    }
+}
+

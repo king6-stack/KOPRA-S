@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copras Business Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">🥥</div>
+            <div>
+                <h1>Copras Business</h1>
+                <p>Business Management System</p>
+            </div>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+            <button class="nav-btn active" onclick="showPage('computation', this)">
+                <span>🧮</span> Computation
+            </button>
+
+            <button class="nav-btn" onclick="showPage('history', this)">
+                <span>📋</span> History
+            </button>
+        </nav>
+
+        <!-- COMPUTATION PAGE -->
+        <main id="computation" class="page active">
+
+            <div class="page-heading">
+                <h2>Copras Computation</h2>
+                <p>Enter the kilos and price to calculate the total payment.</p>
+            </div>
+
+            <section class="card">
+
+                <h3>Transaction Information</h3>
+
+                <div class="form-group">
+                    <label for="customer">Customer / Supplier Name</label>
+                    <input type="text" id="customer"
+                        placeholder="Enter customer name">
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Transaction Date</label>
+                    <input type="date" id="date">
+                </div>
+
+                <hr>
+
+                <div class="section-title">
+                    <h3>Kilo Entries</h3>
+                    <span class="small-text">Add all kilo measurements</span>
+                </div>
+
+                <div id="kiloEntries">
+
+                    <div class="kilo-row">
+                        <input type="number" class="kilo"
+                            placeholder="Enter kilos"
+                            min="0" step="any">
+
+                        <button class="remove-btn"
+                            onclick="removeRow(this)">✕</button>
+                    </div>
+
+                </div>
+
+                <button class="add-btn" onclick="addRow()">
+                    + Add Another Kilo
+                </button>
+
+                <hr>
+
+                <div class="form-group">
+                    <label for="price">Price Per Kilo (₱)</label>
+                    <input type="number" id="price"
+                        placeholder="Enter price per kilo"
+                        min="0" step="any">
+                </div>
+
+                <!-- COMPUTATION SUMMARY -->
+                <div class="calculation-box">
+
+                    <h3>Computation Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Total Kilos</span>
+                        <strong id="totalKilos">0 kg</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Price Per Kilo</span>
+                        <strong id="displayPrice">₱0.00</strong>
+                    </div>
+
+                    <div class="summary-row total-row">
+                        <span>Total Amount</span>
+                        <strong id="totalAmount">₱0.00</strong>
+                    </div>
+
+                    <p class="formula">
+                        Total Kilos × Price Per Kilo
+                    </p>
+
+                </div>
+
+                <button class="save-btn" onclick="saveTransaction()">
+                    Save Transaction
+                </button>
+
+            </section>
+        </main>
+
+        <!-- HISTORY PAGE -->
+        <main id="history" class="page">
+
+            <div class="page-heading">
+                <h2>Transaction History</h2>
+                <p>Review all your recorded copras transactions.</p>
+            </div>
+
+            <!-- HISTORY SUMMARY -->
+            <div class="history-summary">
+
+                <div class="stat-card">
+                    <span>Total Transactions</span>
+                    <h2 id="transactionCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Kilos</span>
+                    <h2 id="overallKilos">0 kg</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Amount</span>
+                    <h2 id="overallAmount">₱0.00</h2>
+                </div>
+
+            </div>
+
+            <section class="card">
+
+                <div class="history-heading">
+                    <div>
+                        <h3>All Transactions</h3>
+                        <p>Saved transaction records</p>
+                    </div>
+
+                    <input type="text" id="searchHistory"
+                        placeholder="Search customer..."
+                        oninput="displayHistory()">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Kilo Entries</th>
+                                <th>Total Kilos</th>
+                                <th>Price / Kg</th>
+                                <th>Total Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="emptyMessage" class="empty-message">
+                    No transactions recorded yet.
+                </div>
+
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Copras Business Management System</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
